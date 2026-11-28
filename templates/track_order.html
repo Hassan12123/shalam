@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<base href="/">
+<title>Track Order | Shalam Digital</title>
+<link rel="stylesheet" href="./css/style.css">
+</head>
+<body>
+<header class="nav solid">
+  <div class="container nav-box">
+    <a href="./" class="logo"><img src="./images/logo.png" alt="Shalam Digital Platform"></a>
+    <button class="menu-btn" id="menuBtn">&#9776;</button>
+    <nav class="menu" id="menu">
+      <a href="./">Home</a>
+      <a href="./#products">Products</a>
+      <a href="./#about">About</a>
+      <a href="./#contact">Contact</a>
+      <a href="./track">Track Order</a>
+      <a href="./cart" class="cart-btn">Cart</a>
+    </nav>
+  </div>
+</header>
+
+<section class="section">
+  <div class="container narrow">
+    <div class="box">
+      <h2>Track Your Order</h2>
+      <form method="get" action="./track">
+        <label>Order Number</label><input type="text" name="id" value="{{ oid }}" required>
+        <label>Phone Number</label><input type="text" name="phone" value="{{ phone }}" required>
+        <button class="btn">Track</button>
+      </form>
+    </div>
+    {% if searched %}
+    <div class="box gap">
+      {% if order %}
+      <h3>Order #{{ order.id }}</h3>
+      <p>Status: <span class="badge">{{ order.status }}</span></p>
+      {% for i in items %}<p>{{ i.name }} x {{ i.qty }}</p>{% endfor %}
+      <p class="total">Total: Rs. {{ order.total|int }}</p>
+      {% else %}
+      <p>No order found. Check your order number and phone number.</p>
+      {% endif %}
+    </div>
+    {% endif %}
+  </div>
+</section>
+
+<footer class="footer">
+  <div class="container"><p>&copy; 2026 Shalam Digital Platform. Your Shopping, Our Responsibility.</p></div>
+</footer>
+<script src="./js/script.js"></script>
+</body>
+</html>

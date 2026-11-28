@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<base href="/">
+<title>Home | Shalam Digital</title>
+<link rel="stylesheet" href="./css/style.css">
+</head>
+<body>
+<header class="nav ">
+  <div class="container nav-box">
+    <a href="./" class="logo"><img src="./images/logo.png" alt="Shalam Digital Platform"></a>
+    <button class="menu-btn" id="menuBtn">&#9776;</button>
+    <nav class="menu" id="menu">
+      <a href="./">Home</a>
+      <a href="./#products">Products</a>
+      <a href="./#about">About</a>
+      <a href="./#contact">Contact</a>
+      <a href="./track">Track Order</a>
+      <a href="./cart" class="cart-btn">Cart</a>
+    </nav>
+  </div>
+</header>
+
+<section class="hero" id="home">
+  <div class="container hero-text">
+    <h1>Your Shopping,<br>Our Responsibility</h1>
+    <p>Quality products at honest prices, delivered to your door.</p>
+    <div class="hero-btns">
+      <a href="./#products" class="btn">SHOP NOW</a>
+      <a href="./#about" class="btn outline">FIND MORE</a>
+    </div>
+  </div>
+</section>
+
+<section class="section light" id="about">
+  <div class="container">
+    <div class="three">
+
+      <div class="box">
+        <div class="feature-icon">
+          <svg viewBox="0 0 24 24">
+            <path d="M12 3l8 3v6c0 4.5-3.2 8.2-8 9-4.8-.8-8-4.5-8-9V6l8-3z"/>
+            <path d="M8.5 12l2.5 2.5 4.5-5"/>
+          </svg>
+        </div>
+        <h3>Trusted Quality</h3>
+        <p>Every product is checked before it ships.</p>
+      </div>
+    
+      <div class="box">
+        <div class="feature-icon">
+          <svg viewBox="0 0 24 24">
+            <path d="M3 6h11v10H3z"/>
+            <path d="M14 10h4l3 3v3h-7z"/>
+            <circle cx="7" cy="18" r="2"/>
+            <circle cx="17" cy="18" r="2"/>
+          </svg>
+        </div>
+        <h3>Fast Delivery</h3>
+        <p>Your order reaches you quickly and safely.</p>
+      </div>
+    
+      <div class="box">
+        <div class="feature-icon">
+          <svg viewBox="0 0 24 24">
+            <path d="M12 21s7-6.2 7-11a7 7 0 0 0-14 0c0 4.8 7 11 7 11z"/>
+            <circle cx="12" cy="10" r="2.5"/>
+          </svg>
+        </div>
+        <h3>Easy Tracking</h3>
+        <p>Follow your order with your order number.</p>
+      </div>
+    
+    </div>
+  </div>
+</section>
+
+<section class="section" id="products">
+  <div class="container">
+    <h2>Our Products</h2>
+    <div class="grid">
+      {% for p in products %}
+      <div class="card">
+        <a href="./product/{{ p.id }}">
+          {% if p.image %}<img src="./images/products/{{ p.image }}" alt="{{ p.name }}">{% else %}<div class="no-img">{{ p.name[0] }}</div>{% endif %}
+        </a>
+        <div class="card-body">
+          <h3>{{ p.name }}</h3>
+          <p class="price">Rs. {{ p.price|int }}</p>
+          <a class="btn small" href="./product/{{ p.id }}">View</a>
+        </div>
+      </div>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+<footer class="footer" id="contact">
+  <div class="container">
+
+    <h2>Contact Us</h2>
+
+    <div class="three">
+      <div class="box">
+        <h3>Phone</h3>
+        <p>03XX-XXXXXXX</p>
+      </div>
+      <div class="box">
+        <h3>Email</h3>
+        <p>info@shalamdigital.com</p>
+      </div>
+      <div class="box">
+        <h3>Address</h3>
+        <p>Lahore, Pakistan</p>
+      </div>
+    </div>
+
+    <div class="social-row">
+      <a href="" class="social" aria-label="Instagram">
+        <svg viewBox="0 0 24 24">
+          <rect x="3" y="3" width="18" height="18" rx="5" fill="none" stroke="currentColor" stroke-width="2"/>
+          <circle cx="12" cy="12" r="4" fill="none" stroke="currentColor" stroke-width="2"/>
+          <circle cx="17.5" cy="6.5" r="1.2" fill="currentColor"/>
+        </svg>
+      </a>
+
+      <a href="" class="social" aria-label="Facebook">
+        <svg viewBox="0 0 24 24">
+          <path d="M14 8h3V4h-3c-2.8 0-4 1.8-4 4v2H7v4h3v8h4v-8h3l1-4h-4V8.5c0-.3.2-.5.5-.5z" fill="currentColor"/>
+        </svg>
+      </a>
+
+      <a href="" class="social" aria-label="WhatsApp">
+        <svg viewBox="0 0 24 24">
+          <path d="M12 3a9 9 0 0 0-7.8 13.5L3 21l4.6-1.2A9 9 0 1 0 12 3z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/>
+          <path d="M9 8c0 3.5 3.5 7 7 7l1.3-1.6-2.2-1.2-1 .8c-1.2-.5-2.3-1.6-2.8-2.8l.8-1-1.2-2.2L9 8z" fill="currentColor"/>
+        </svg>
+      </a>
+    </div>
+
+    <p class="copyright">&copy; 2026 Shalam Digital Platform. Your Shopping, Our Responsibility.</p>
+
+  </div>
+</footer>
+<script src="./js/script.js"></script>
+</body>
+</html>

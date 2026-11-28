@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<base href="/">
+<title>Order Detail | Shalam Digital</title>
+<link rel="stylesheet" href="./css/style.css">
+</head>
+<body>
+<header class="nav solid">
+  <div class="container nav-box">
+    <a href="./" class="logo"><img src="./images/logo.png" alt="Shalam Digital Platform"></a>
+    <button class="menu-btn" id="menuBtn">&#9776;</button>
+    <nav class="menu" id="menu">
+      <a href="./">Home</a>
+      <a href="./#products">Products</a>
+      <a href="./#about">About</a>
+      <a href="./#contact">Contact</a>
+      <a href="./track">Track Order</a>
+      <a href="./cart" class="cart-btn">Cart</a>
+    </nav>
+  </div>
+</header>
+
+<section class="section">
+  <div class="container narrow">
+    <h2>Order #{{ o.id }}</h2>
+    <div class="admin-links">
+  <a class="btn small" href="./admin/dashboard">Dashboard</a>
+  <a class="btn small" href="./admin/products">Products</a>
+  <a class="btn small" href="./admin/products/add">Add Product</a>
+  <a class="btn small" href="./admin/orders">Orders</a>
+  <a class="btn small dark" href="./admin/logout">Logout</a>
+</div>
+
+    <div class="box">
+      <p><b>{{ o.name }}</b> | {{ o.phone }}</p>
+      <p>{{ o.address }}</p>
+      {% for i in items %}<p>{{ i.name }} x {{ i.qty }} <b class="right">Rs. {{ (i.price * i.qty)|int }}</b></p>{% endfor %}
+      <p class="total">Total: Rs. {{ o.total|int }}</p>
+      <form method="post" action="./admin/orders/{{ o.id }}">
+        <label>Status</label>
+        <select name="status">
+          {% for s in statuses %}<option {% if s == o.status %}selected{% endif %}>{{ s }}</option>{% endfor %}
+        </select>
+        <button class="btn">Update Status</button>
+      </form>
+    </div>
+  </div>
+</section>
+
+<footer class="footer">
+  <div class="container"><p>&copy; 2026 Shalam Digital Platform. Your Shopping, Our Responsibility.</p></div>
+</footer>
+<script src="./js/script.js"></script>
+</body>
+</html>

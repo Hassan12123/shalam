@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<base href="/">
+<title>Product | Shalam Digital</title>
+<link rel="stylesheet" href="./css/style.css">
+</head>
+<body>
+<header class="nav solid">
+  <div class="container nav-box">
+    <a href="./" class="logo"><img src="./images/logo.png" alt="Shalam Digital Platform"></a>
+    <button class="menu-btn" id="menuBtn">&#9776;</button>
+    <nav class="menu" id="menu">
+      <a href="./">Home</a>
+      <a href="./#products">Products</a>
+      <a href="./#about">About</a>
+      <a href="./#contact">Contact</a>
+      <a href="./track">Track Order</a>
+      <a href="./cart" class="cart-btn">Cart</a>
+    </nav>
+  </div>
+</header>
+
+<section class="section">
+  <div class="container two">
+    <div>
+      {% if p.image %}<img class="big-img" src="./images/products/{{ p.image }}" alt="{{ p.name }}">{% else %}<div class="no-img big">{{ p.name[0] }}</div>{% endif %}
+    </div>
+    <div class="box">
+      <h2>{{ p.name }}</h2>
+      <p class="price big-price">Rs. {{ p.price|int }}</p>
+      <p>{{ p.description }}</p>
+      <p>In stock: {{ p.stock }}</p>
+      <form method="post" action="./cart/add/{{ p.id }}">
+        <label>Quantity</label>
+        <input type="number" name="qty" value="1" min="1" max="{{ p.stock }}">
+        <button class="btn">Add to Cart</button>
+      </form>
+    </div>
+  </div>
+</section>
+
+<footer class="footer">
+  <div class="container"><p>&copy; 2026 Shalam Digital Platform. Your Shopping, Our Responsibility.</p></div>
+</footer>
+<script src="./js/script.js"></script>
+</body>
+</html>

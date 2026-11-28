@@ -1,0 +1,610 @@
+* {
+    box-sizing: border-box;
+}
+
+body {
+    overflow-y: auto;
+    width: 100%;
+    top: 0;
+    margin: 0 auto;
+    font-family: Arial, Helvetica, sans-serif;
+    color: rgb(29, 38, 54);
+    background-color: rgb(255, 255, 255);
+    line-height: 1.6;
+}
+
+a {
+    color: inherit;
+    text-decoration: none;
+}
+
+img {
+    max-width: 100%;
+    display: block;
+}
+
+h2 {
+    margin: 0 0 24px 0;
+    font-size: 1.9rem;
+    color: rgb(17, 33, 63);
+}
+
+/* ---------- LAYOUT ---------- */
+
+.container {
+    width: 100%;
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 0 20px;
+}
+
+.narrow {
+    max-width: 620px;
+}
+
+.section {
+    padding: 60px 0;
+}
+
+.light {
+}
+
+/* ---------- NAVBAR ---------- */
+
+.nav {
+    position: absolute;
+    padding-top: 20px;
+    left: 0;
+    width: 100%;
+    z-index: 10;
+}
+
+.nav.solid {
+    position: relative;
+    background-color: rgb(17, 33, 63);
+}
+
+.nav-box {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    height: 80px;
+}
+
+.logo img {
+    height: 52px;
+    width: auto;
+}
+
+.menu {
+    display: flex;
+    align-items: center;
+    gap: 26px;
+}
+
+.menu a {
+    color: rgb(255, 255, 255);
+    font-size: 0.95rem;
+    font-weight: bold;
+}
+
+.menu a:hover {
+    color: rgb(255, 165, 20);
+}
+
+.menu .cart-btn {
+    background-color: rgb(255, 165, 20);
+    color: rgb(17, 33, 63);
+    padding: 8px 18px;
+    border-radius: 30px;
+}
+
+.menu .cart-btn:hover {
+    background-color: rgb(255, 255, 255);
+    color: rgb(17, 33, 63);
+}
+
+.menu-btn {
+    display: none;
+    background: none;
+    border: 0;
+    color: rgb(255, 255, 255);
+    font-size: 2rem;
+    cursor: pointer;
+}
+
+/* ---------- HERO SLIDESHOW (15s, infinite) ---------- */
+
+.hero {
+    min-height: 640px;
+    display: flex;
+    align-items: center;
+    position: relative;
+    color: rgb(255, 255, 255);
+    background-color: rgb(17, 33, 63);
+    background-size: cover;
+    background-position: center;
+    animation: slideshow 15s infinite;
+}
+
+.hero::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: linear-gradient(90deg, rgba(17, 33, 63, 0.88), rgba(17, 33, 63, 0.15));
+}
+
+.hero-text {
+    position: relative;
+    padding-top: 80px;
+}
+
+.hero h1 {
+    margin: 0 0 16px 0;
+    font-size: 3.4rem;
+    line-height: 1.15;
+    max-width: 560px;
+}
+
+.hero p {
+    margin: 0 0 28px 0;
+    font-size: 1.2rem;
+    max-width: 480px;
+}
+
+.hero-btns {
+    display: flex;
+    gap: 14px;
+}
+
+@keyframes slideshow {
+    0% {
+        background-image: url(../images/banners/banner1.jpg);
+    }
+    33% {
+        background-image: url(../images/banners/banner2.jpg);
+    }
+    66% {
+        background-image: url(../images/banners/banner3.jpg);
+    }
+    100% {
+        background-image: url(../images/banners/banner1.jpg);
+    }
+}
+
+/* ---------- BUTTONS ---------- */
+
+.btn {
+    display: inline-block;
+    background-color: rgb(255, 165, 20);
+    color: rgb(17, 33, 63);
+    padding: 12px 28px;
+    border: 2px solid rgb(255, 165, 20);
+    border-radius: 4px;
+    font-weight: bold;
+    font-size: 0.95rem;
+    cursor: pointer;
+}
+
+.btn:hover {
+    opacity: 0.9;
+    transform: translateY(-2px);
+}
+
+.btn.outline {
+    background-color: transparent;
+    color: rgb(255, 255, 255);
+    border-color: rgb(255, 255, 255);
+}
+
+.btn.dark {
+    background-color: rgb(17, 33, 63);
+    border-color: rgb(17, 33, 63);
+    color: rgb(255, 255, 255);
+}
+
+.btn.small {
+    padding: 6px 16px;
+    font-size: 0.85rem;
+}
+
+/* ---------- BOXES AND CARDS ---------- */
+
+.three {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 24px;
+}
+
+.two {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 40px;
+    align-items: start;
+}
+
+.box {
+    background-color: rgb(255, 255, 255);
+    padding: 26px;
+    border: 1px solid rgb(223, 229, 238);
+    border-radius: 8px;
+    word-break: break-word;
+}
+
+.box:hover {
+    border-color: rgb(255, 165, 20);
+    box-shadow: 0 8px 20px rgba(17, 33, 63, 0.1);
+}
+
+.box h3 {
+    margin: 0 0 8px 0;
+    color: rgb(17, 33, 63);
+}
+
+.box p {
+    margin: 0;
+}
+
+.grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 24px;
+}
+
+.card {
+    background-color: rgb(255, 255, 255);
+    border: 1px solid rgb(223, 229, 238);
+    border-radius: 8px;
+    overflow: hidden;
+}
+
+.card:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 10px 24px rgba(17, 33, 63, 0.15);
+}
+
+.card img,
+.no-img {
+    width: 100%;
+    height: 200px;
+    object-fit: cover;
+}
+
+.no-img {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background-color: rgb(17, 33, 63);
+    color: rgb(255, 165, 20);
+    font-size: 4rem;
+    font-weight: bold;
+}
+
+.no-img.big {
+    height: 380px;
+}
+
+.big-img {
+    width: 100%;
+    height: 380px;
+    object-fit: cover;
+    border-radius: 8px;
+}
+
+.card-body {
+    padding: 16px;
+}
+
+.card-body h3 {
+    margin: 0 0 6px 0;
+    font-size: 1.05rem;
+    color: rgb(17, 33, 63);
+}
+
+.price {
+    font-weight: bold;
+    color: rgb(17, 33, 63);
+    margin: 0 0 10px 0;
+}
+
+.big-price {
+    font-size: 1.6rem;
+}
+
+/* ---------- FEATURE ICONS ---------- */
+
+.feature-icon {
+    width: 60px;
+    height: 60px;
+    border-radius: 50%;
+    background-color: rgb(255, 165, 20);
+    color: rgb(17, 33, 63);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0 0 16px 0;
+}
+
+.feature-icon svg {
+    width: 30px;
+    height: 30px;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 2;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+
+.box:hover .feature-icon {
+    transform: scale(1.1);
+}
+
+/* ---------- FORMS ---------- */
+
+label {
+    display: block;
+    margin: 14px 0 4px 0;
+    font-weight: bold;
+}
+
+input,
+select,
+textarea {
+    width: 100%;
+    padding: 10px 12px;
+    border: 1px solid rgb(195, 205, 219);
+    border-radius: 4px;
+    font: inherit;
+}
+
+input:focus,
+select:focus,
+textarea:focus {
+    border-color: rgb(255, 165, 20);
+    outline: none;
+}
+
+form .btn {
+    margin-top: 18px;
+}
+
+form.inline {
+    display: flex;
+    gap: 8px;
+}
+
+form.inline input {
+    width: 70px;
+}
+
+form.inline .btn {
+    margin-top: 0;
+}
+
+/* ---------- TABLES ---------- */
+
+.table-wrap {
+    overflow-x: auto;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+th,
+td {
+    padding: 12px;
+    border-bottom: 1px solid rgb(223, 229, 238);
+    text-align: left;
+}
+
+th {
+    background-color: rgb(17, 33, 63);
+    color: rgb(255, 255, 255);
+}
+
+/* ---------- SMALL PARTS ---------- */
+
+.total {
+    font-size: 1.3rem;
+    font-weight: bold;
+    text-align: right;
+    margin: 16px 0;
+}
+
+.right {
+    float: right;
+}
+
+.gap {
+    margin-top: 20px;
+}
+
+.error {
+    color: rgb(214, 69, 69);
+    font-weight: bold;
+}
+
+.badge {
+    background-color: rgb(245, 247, 251);
+    border: 1px solid rgb(223, 229, 238);
+    padding: 3px 12px;
+    border-radius: 20px;
+    font-size: 0.85rem;
+    font-weight: bold;
+}
+
+/* ---------- ADMIN ---------- */
+
+.admin-links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-bottom: 24px;
+}
+
+.stats {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 20px;
+}
+
+.stats div {
+    background-color: rgb(17, 33, 63);
+    color: rgb(255, 255, 255);
+    padding: 24px;
+    border-radius: 8px;
+    text-align: center;
+}
+
+.stats b {
+    display: block;
+    font-size: 1.9rem;
+    color: rgb(255, 165, 20);
+}
+
+/* ---------- FOOTER ---------- */
+
+.footer {
+    background-color: rgb(236, 239, 244);
+    color: rgb(29, 38, 54);
+    padding: 50px 0 0 0;
+}
+
+.social-row {
+    display: flex;
+    justify-content: center;
+    gap: 16px;
+    margin: 30px 0 0 0;
+}
+
+.social {
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    background-color: rgb(17, 33, 63);
+    color: rgb(255, 255, 255);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.social:hover {
+    background-color: rgb(255, 165, 20);
+    color: rgb(17, 33, 63);
+    transform: translateY(-3px);
+}
+
+.social svg {
+    width: 22px;
+    height: 22px;
+}
+
+.copyright {
+    text-align: center;
+    margin: 30px 0 0 0;
+    padding: 20px 0;
+    border-top: 1px solid rgb(205, 212, 223);
+    color: rgb(90, 100, 115);
+}
+
+a,
+.btn,
+.menu a,
+.card,
+.box,
+.social,
+.feature-icon,
+input,
+select,
+textarea {
+    transition: all 0.3s ease;
+}
+/* ---------- SCROLL APPEAR ---------- */
+
+.section .container,
+.footer .container {
+    opacity: 0;
+    transform: translateY(40px);
+    transition: opacity 0.8s ease, transform 0.8s ease;
+}
+
+.section .container.show,
+.footer .container.show {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+/* ---------- PHONE (768px tak) ---------- */
+
+@media (max-width: 768px) {
+    .menu-btn {
+        display: block;
+    }
+
+    .menu {
+        display: none;
+        position: absolute;
+        top: 100px;
+        left: 0;
+        width: 100%;
+        background-color: rgb(17, 33, 63);
+        flex-direction: column;
+        align-items: flex-start;
+        padding: 20px;
+        gap: 16px;
+    }
+
+    .menu.open {
+        display: flex;
+    }
+
+    .hero {
+        min-height: 520px;
+    }
+
+    .hero h1 {
+        font-size: 2.2rem;
+    }
+
+    .section {
+        padding: 40px 0;
+    }
+
+    .three,
+    .two {
+        grid-template-columns: 1fr;
+    }
+
+    .grid,
+    .stats {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 14px;
+    }
+
+    .card img,
+    .no-img {
+        height: 140px;
+    }
+
+    .no-img.big,
+    .big-img {
+        height: 260px;
+    }
+}
+
+@media (max-width: 420px) {
+    .grid,
+    .stats {
+        grid-template-columns: 1fr;
+    }
+
+    .hero-btns {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+}

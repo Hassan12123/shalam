@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<base href="/">
+<title>Orders | Shalam Digital</title>
+<link rel="stylesheet" href="./css/style.css">
+</head>
+<body>
+<header class="nav solid">
+  <div class="container nav-box">
+    <a href="./" class="logo"><img src="./images/logo.png" alt="Shalam Digital Platform"></a>
+    <button class="menu-btn" id="menuBtn">&#9776;</button>
+    <nav class="menu" id="menu">
+      <a href="./">Home</a>
+      <a href="./#products">Products</a>
+      <a href="./#about">About</a>
+      <a href="./#contact">Contact</a>
+      <a href="./track">Track Order</a>
+      <a href="./cart" class="cart-btn">Cart</a>
+    </nav>
+  </div>
+</header>
+
+<section class="section">
+  <div class="container">
+    <h2>Orders</h2>
+    <div class="admin-links">
+  <a class="btn small" href="./admin/dashboard">Dashboard</a>
+  <a class="btn small" href="./admin/products">Products</a>
+  <a class="btn small" href="./admin/products/add">Add Product</a>
+  <a class="btn small" href="./admin/orders">Orders</a>
+  <a class="btn small dark" href="./admin/logout">Logout</a>
+</div>
+
+    <div class="table-wrap">
+      <table>
+        <tr><th>#</th><th>Customer</th><th>Phone</th><th>Total</th><th>Status</th><th></th></tr>
+        {% for o in orders %}
+        <tr>
+          <td>{{ o.id }}</td><td>{{ o.name }}</td><td>{{ o.phone }}</td>
+          <td>Rs. {{ o.total|int }}</td><td><span class="badge">{{ o.status }}</span></td>
+          <td><a class="btn small" href="./admin/orders/{{ o.id }}">Open</a></td>
+        </tr>
+        {% endfor %}
+      </table>
+    </div>
+  </div>
+</section>
+
+<footer class="footer">
+  <div class="container"><p>&copy; 2026 Shalam Digital Platform. Your Shopping, Our Responsibility.</p></div>
+</footer>
+<script src="./js/script.js"></script>
+</body>
+</html>

@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<base href="/">
+<title>Dashboard | Shalam Digital</title>
+<link rel="stylesheet" href="./css/style.css">
+</head>
+<body>
+<header class="nav solid">
+  <div class="container nav-box">
+    <a href="./" class="logo"><img src="./images/logo.png" alt="Shalam Digital Platform"></a>
+    <button class="menu-btn" id="menuBtn">&#9776;</button>
+    <nav class="menu" id="menu">
+      <a href="./">Home</a>
+      <a href="./#products">Products</a>
+      <a href="./#about">About</a>
+      <a href="./#contact">Contact</a>
+      <a href="./track">Track Order</a>
+      <a href="./cart" class="cart-btn">Cart</a>
+    </nav>
+  </div>
+</header>
+
+<section class="section">
+  <div class="container">
+    <h2>Dashboard</h2>
+    <div class="admin-links">
+  <a class="btn small" href="./admin/dashboard">Dashboard</a>
+  <a class="btn small" href="./admin/products">Products</a>
+  <a class="btn small" href="./admin/products/add">Add Product</a>
+  <a class="btn small" href="./admin/orders">Orders</a>
+  <a class="btn small dark" href="./admin/logout">Logout</a>
+</div>
+
+    <div class="stats">
+      <div><b>{{ n_products }}</b>Products</div>
+      <div><b>{{ n_orders }}</b>Orders</div>
+      <div><b>{{ n_pending }}</b>Pending</div>
+      <div><b>Rs. {{ revenue|int }}</b>Revenue</div>
+    </div>
+  </div>
+</section>
+
+<footer class="footer">
+  <div class="container"><p>&copy; 2026 Shalam Digital Platform. Your Shopping, Our Responsibility.</p></div>
+</footer>
+<script src="./js/script.js"></script>
+</body>
+</html>

@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<base href="/">
+<title>Cart | Shalam Digital</title>
+<link rel="stylesheet" href="./css/style.css">
+</head>
+<body>
+<header class="nav solid">
+  <div class="container nav-box">
+    <a href="./" class="logo"><img src="./images/logo.png" alt="Shalam Digital Platform"></a>
+    <button class="menu-btn" id="menuBtn">&#9776;</button>
+    <nav class="menu" id="menu">
+      <a href="./">Home</a>
+      <a href="./#products">Products</a>
+      <a href="./#about">About</a>
+      <a href="./#contact">Contact</a>
+      <a href="./track">Track Order</a>
+      <a href="./cart" class="cart-btn">Cart</a>
+    </nav>
+  </div>
+</header>
+
+<section class="section">
+  <div class="container">
+    <h2>Your Cart</h2>
+    {% if items %}
+    <div class="table-wrap">
+      <table>
+        <tr><th>Product</th><th>Price</th><th>Qty</th><th>Subtotal</th><th></th></tr>
+        {% for i in items %}
+        <tr>
+          <td>{{ i.name }}</td>
+          <td>Rs. {{ i.price|int }}</td>
+          <td>
+            <form method="post" action="./cart/update/{{ i.id }}" class="inline">
+              <input type="number" name="qty" value="{{ i.qty }}" min="1">
+              <button class="btn small dark">Update</button>
+            </form>
+          </td>
+          <td>Rs. {{ i.sub|int }}</td>
+          <td><a class="btn small" href="./cart/remove/{{ i.id }}">Remove</a></td>
+        </tr>
+        {% endfor %}
+      </table>
+    </div>
+    <p class="total">Total: Rs. {{ total|int }}</p>
+    <a href="./checkout" class="btn">Checkout</a>
+    {% else %}
+    <p>Your cart is empty.</p>
+    <a href="./#products" class="btn">Start Shopping</a>
+    {% endif %}
+  </div>
+</section>
+
+<footer class="footer">
+  <div class="container"><p>&copy; 2026 Shalam Digital Platform. Your Shopping, Our Responsibility.</p></div>
+</footer>
+<script src="./js/script.js"></script>
+</body>
+</html>
