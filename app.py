@@ -1,13 +1,20 @@
 import os
+import time
 from flask import Flask, render_template, request, redirect, session
+from werkzeug.utils import secure_filename
 from database import get_db, create_tables
 
 app = Flask(__name__, static_folder="static", static_url_path="")
 app.secret_key = os.environ.get("SECRET_KEY", "local-secret")
 
+
+PRODUCT_IMG_DIR = os.path.join(app.root_path, "static", "images", "products")
+os.makedirs(PRODUCT_IMG_DIR, exist_ok=True)
+
 ADMIN_USER = "admin"
 ADMIN_PASS = "admin123"
 STATUSES = ["Pending", "Processing", "Shipped", "Delivered", "Cancelled"]
+
 
 
 def get_rows(sql, args=()):
@@ -162,8 +169,9 @@ def add_product():
         filename = ""
         image = request.files.get("image")
         if image and image.filename:
-            filename = os.path.basename(image.filename)
-            image.save("static/images/products/" + filename)
+            filename = str(int(time.time())) + "_" + secure_filename(image.filename)
+            os.makedirs(PRODUCT_IMG_DIR, exist_ok=True)
+            image.save(os.path.join(PRODUCT_IMG_DIR, filename))
         run("INSERT INTO products (name, price, description, image, stock) VALUES (?,?,?,?,?)",
             (request.form["name"], request.form["price"], request.form["description"],
              filename, request.form["stock"]))
@@ -196,8 +204,6 @@ def order_detail(oid):
     items = get_rows("SELECT * FROM order_items WHERE order_id=?", (oid,))
     return render_template("admin/order_detail.html", o=order, items=items, statuses=STATUSES)
 
-
-create_tables()
-
+    create_tables()
 if __name__ == "__main__":
     app.run(debug=True)
