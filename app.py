@@ -4,19 +4,37 @@ from flask import Flask, render_template, request, redirect, session
 from werkzeug.utils import secure_filename
 from database import get_db, create_tables
 
+# static_url_path="" ka matlab: ./css/style.css aur ./images/logo.png seedhe chalte hain
 app = Flask(__name__, static_folder="static", static_url_path="")
 app.secret_key = os.environ.get("SECRET_KEY", "local-secret")
 
-
+# Product pictures folder (full path). Git does not upload empty folders,
+# so we create it ourselves if it is missing on Render.
 PRODUCT_IMG_DIR = os.path.join(app.root_path, "static", "images", "products")
 os.makedirs(PRODUCT_IMG_DIR, exist_ok=True)
+
+# Make the database tables when the app starts (also on Render).
+# Without this, tables are only made when you run "python app.py".
+create_tables()
+
+# Debug helper: on Render add the environment variable SHOW_ERRORS = 1
+# and the real error will be shown on the page. Remove it when the site works.
+@app.errorhandler(500)
+def show_error(e):
+    if os.environ.get("SHOW_ERRORS") == "1":
+        import traceback, html
+        err = getattr(e, "original_exception", None) or e
+        text = "".join(traceback.format_exception(type(err), err, err.__traceback__))
+        return "<h2>Error details</h2><pre>" + html.escape(text) + "</pre>", 500
+    return "<h2>Something went wrong. Please try again later.</h2>", 500
+
 
 ADMIN_USER = "admin"
 ADMIN_PASS = "admin123"
 STATUSES = ["Pending", "Processing", "Shipped", "Delivered", "Cancelled"]
 
 
-
+# ---------- chhote helpers ----------
 def get_rows(sql, args=()):
     db = get_db()
     rows = db.execute(sql, args).fetchall()
@@ -204,6 +222,7 @@ def order_detail(oid):
     items = get_rows("SELECT * FROM order_items WHERE order_id=?", (oid,))
     return render_template("admin/order_detail.html", o=order, items=items, statuses=STATUSES)
 
-    create_tables()
+
 if __name__ == "__main__":
+    create_tables()
     app.run(debug=True)
