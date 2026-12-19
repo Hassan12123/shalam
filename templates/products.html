@@ -4,7 +4,7 @@
 {% block content %}
 <section class="wrap page-head">
   <h1>Shop</h1>
-  <p class="lead">Everything is Rs. 1,500 or less, and ships cash on delivery in Lahore.</p>
+  <p class="lead">ships cash on delivery in Lahore.</p>
   <div class="filters" id="filters" role="tablist">
     <button class="pill {% if active == 'all' %}on{% endif %}" data-cat="all">All</button>
     {% for slug, label in categories %}<button class="pill {% if active == slug %}on{% endif %}" data-cat="{{ slug }}">{{ label }}</button>{% endfor %}
