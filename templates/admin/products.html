@@ -1,56 +1,18 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<base href="/">
-<title>Products | Shalam Digital</title>
-<link rel="stylesheet" href="./css/style.css">
-</head>
-<body>
-<header class="nav solid">
-  <div class="container nav-box">
-    <a href="./" class="logo"><img src="./images/logo.png" alt="Shalam Digital Platform"></a>
-    <button class="menu-btn" id="menuBtn">&#9776;</button>
-    <nav class="menu" id="menu">
-      <a href="./">Home</a>
-      <a href="./#products">Products</a>
-      <a href="./#about">About</a>
-      <a href="./#contact">Contact</a>
-      <a href="./track">Track Order</a>
-      <a href="./cart" class="cart-btn">Cart</a>
-    </nav>
-  </div>
-</header>
-
-<section class="section">
-  <div class="container">
-    <h2>Products</h2>
-    <div class="admin-links">
-  <a class="btn small" href="./admin/dashboard">Dashboard</a>
-  <a class="btn small" href="./admin/products">Products</a>
-  <a class="btn small" href="./admin/products/add">Add Product</a>
-  <a class="btn small" href="./admin/orders">Orders</a>
-  <a class="btn small dark" href="./admin/logout">Logout</a>
-</div>
-
-    <div class="table-wrap">
-      <table>
-        <tr><th>ID</th><th>Name</th><th>Price</th><th>Stock</th><th></th></tr>
-        {% for p in products %}
-        <tr>
-          <td>{{ p.id }}</td><td>{{ p.name }}</td><td>Rs. {{ p.price|int }}</td><td>{{ p.stock }}</td>
-          <td><a class="btn small dark" href="./admin/products/delete/{{ p.id }}">Delete</a></td>
-        </tr>
-        {% endfor %}
-      </table>
-    </div>
-  </div>
-</section>
-
-<footer class="footer">
-  <div class="container"><p>&copy; 2026 Shalam Digital Platform. Your Shopping, Our Responsibility.</p></div>
-</footer>
-<script src="./js/script.js"></script>
-</body>
-</html>
+{% extends "admin/base.html" %}
+{% block title %}Products{% endblock %}
+{% block content %}
+<header class="top"><div><h1>Products</h1><p class="muted">{{ products|length }} products in the store.</p></div><a class="btn small" href="/admin/products/add">Add product</a></header>
+<div class="glass panel"><div class="tw"><table>
+  <thead><tr><th></th><th>Name</th><th>Category</th><th>Price</th><th>Stock</th><th></th></tr></thead>
+  {% for p in products %}
+  <tr>
+    <td class="thumb">{% if p.image %}<img src="/images/products/{{ p.image }}" alt="">{% endif %}</td>
+    <td><a href="/product/{{ p.id }}" target="_blank">{{ p.name }}</a></td>
+    <td>{{ cat_names.get(p.category, 'Other') }}</td>
+    <td>Rs. {{ p.price|int }}</td>
+    <td><span class="badge {{ 's-Cancelled' if p.stock <= 5 else 's-Delivered' }}">{{ p.stock }}</span></td>
+    <td><a class="rm" href="/admin/products/delete/{{ p.id }}" data-confirm="Delete {{ p.name }}?">Delete</a></td>
+  </tr>
+  {% else %}<tr><td colspan="6" class="muted">No products yet.</td></tr>{% endfor %}
+</table></div></div>
+{% endblock %}

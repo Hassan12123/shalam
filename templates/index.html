@@ -1,150 +1,87 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<base href="/">
-<title>Shalam Digital</title>
-<link rel="icon" type="image/png"href="{{ url_for('static', filename='images/shalam-favicon (1).png') }}">
-<link rel="stylesheet" href="./css/style.css">
-</head>
-<body>
-<header class="nav ">
-  <div class="container nav-box">
-    <a href="./" class="logo"><img src="./images/logo.png" alt="Shalam Digital Platform"></a>
-    <button class="menu-btn" id="menuBtn">&#9776;</button>
-    <nav class="menu" id="menu">
-      <a href="./">Home</a>
-      <a href="./#products">Products</a>
-      <a href="./#about">About</a>
-      <a href="./#contact">Contact</a>
-      <a href="./track">Track Order</a>
-      <a href="./cart" class="cart-btn">Cart</a>
-    </nav>
-  </div>
-</header>
-
-<section class="hero" id="home">
-  <div class="container hero-text">
-    <h1>Your Shopping,<br>Our Responsibility</h1>
-    <p>Quality products at honest prices, delivered to your door.</p>
-    <div class="hero-btns">
-      <a href="./#products" class="btn">SHOP NOW</a>
-      <a href="./#about" class="btn outline">FIND MORE</a>
+{% extends "base.html" %}
+{% from "_card.html" import card with context %}
+{% block bodyclass %}home{% endblock %}
+{% block content %}
+<section class="hero wrap">
+  <div class="hero-copy">
+    <p class="chip"><i class="dot"></i> Now delivering across Lahore</p>
+    <h1>Lahore’s traffic can wait. Your order won’t.</h1>
+    <p class="lead">Glasses, jewellery, gadgets and home essentials, ordered from your phone and delivered to your door. Skip the ride to the market and keep the hours.</p>
+    <div class="cta">
+      <a class="btn" href="/products">Start shopping</a>
+      <a class="btn ghost" href="#saver">See how much time you save</a>
     </div>
+    <ul class="trust">
+      <li>Cash on delivery</li>
+      <li>Items under Rs. 1,500</li>
+      <li>Track every order</li>
+    </ul>
   </div>
-</section>
 
-<section class="section light" id="about">
-  <div class="container">
-    <div class="three">
-
-      <div class="box">
-        <div class="feature-icon">
-          <svg viewBox="0 0 24 24">
-            <path d="M12 3l8 3v6c0 4.5-3.2 8.2-8 9-4.8-.8-8-4.5-8-9V6l8-3z"/>
-            <path d="M8.5 12l2.5 2.5 4.5-5"/>
-          </svg>
-        </div>
-        <h3>Trusted Quality</h3>
-        <p>Every product is checked before it ships.</p>
-      </div>
-    
-      <div class="box">
-        <div class="feature-icon">
-          <svg viewBox="0 0 24 24">
-            <path d="M3 6h11v10H3z"/>
-            <path d="M14 10h4l3 3v3h-7z"/>
-            <circle cx="7" cy="18" r="2"/>
-            <circle cx="17" cy="18" r="2"/>
-          </svg>
-        </div>
-        <h3>Fast Delivery</h3>
-        <p>Your order reaches you quickly and safely.</p>
-      </div>
-    
-      <div class="box">
-        <div class="feature-icon">
-          <svg viewBox="0 0 24 24">
-            <path d="M12 21s7-6.2 7-11a7 7 0 0 0-14 0c0 4.8 7 11 7 11z"/>
-            <circle cx="12" cy="10" r="2.5"/>
-          </svg>
-        </div>
-        <h3>Easy Tracking</h3>
-        <p>Follow your order with your order number.</p>
-      </div>
-    
+  <div class="stage" id="stage" aria-hidden="true">
+    <div class="glass-card c1" data-depth="26">
+      <img src="/images/products/ring-gold-solitaire.jpg" alt="">
+      <div class="meta"><span>Gold Solitaire Ring</span><b>Rs. 250</b></div>
     </div>
+    <div class="glass-card c2" data-depth="48">
+      <img src="/images/products/ring-silver-flower.jpg" alt="">
+      <div class="meta"><span>Silver Flower Ring</span><b>Rs. 250</b></div>
+    </div>
+    <div class="glass-card c3" data-depth="70">
+      <img src="/images/products/frame-gold-aviator.svg" alt="">
+      <div class="meta"><span>Gold Aviator Frame</span><b>Rs. 1,500</b></div>
+    </div>
+    <div class="glass-chip k1" data-depth="90"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg><span><b>2 hrs</b> of traffic skipped</span></div>
   </div>
 </section>
 
-<section class="section" id="products">
-  <div class="container">
-    <h2>Our Products</h2>
-    <div class="grid">
-      {% for p in products %}
-      <div class="card">
-        <a href="./product/{{ p.id }}">
-          {% if p.image %}<img src="./images/products/{{ p.image }}" alt="{{ p.name }}">{% else %}<div class="no-img">{{ p.name[0] }}</div>{% endif %}
-        </a>
-        <div class="card-body">
-          <h3>{{ p.name }}</h3>
-          <p class="price">Rs. {{ p.price|int }}</p>
-          <a class="btn small" href="./product/{{ p.id }}">View</a>
-        </div>
-      </div>
-      {% endfor %}
-    </div>
+<section class="wrap block" id="categories">
+  <div class="block-head"><h2>Shop by category</h2><a class="more" href="/products">All products</a></div>
+  <div class="cats">
+    <a class="cat big" href="/products?cat=frames" style="--c:#6a4cff">
+      <img src="/images/products/frame-tortoise-round.svg" alt=""><div><h3>Nazar ki Ainak</h3><p>{{ counts.get('frames', 0) }} frames from Rs. 950</p></div>
+    </a>
+    <a class="cat" href="/products?cat=jewellery" style="--c:#ffa91f">
+      <img src="/images/products/ring-silver-flower.jpg" alt=""><div><h3>Jewellery</h3><p>Rings at Rs. 250</p></div>
+    </a>
+    <a class="cat" href="/products?cat=goggles" style="--c:#d946ef">
+      <img src="/images/products/goggles-sport-mirror.svg" alt=""><div><h3>Goggles</h3><p>{{ counts.get('goggles', 0) }} styles</p></div>
+    </a>
+    <a class="cat" href="/products?cat=electronics" style="--c:#38bdf8">
+      <img src="/images/products/earbuds-wireless.svg" alt=""><div><h3>Electronics</h3><p>{{ counts.get('electronics', 0) }} gadgets</p></div>
+    </a>
+    <a class="cat" href="/products?cat=household" style="--c:#34d399">
+      <img src="/images/products/mug-ceramic.svg" alt=""><div><h3>Household</h3><p>{{ counts.get('household', 0) }} essentials</p></div>
+    </a>
   </div>
 </section>
 
-<footer class="footer" id="contact">
-  <div class="container">
-
-    <h2>Contact Us</h2>
-
-    <div class="three">
-      <div class="box">
-        <h3>Phone</h3>
-        <p>0321-4577075</p>
-      </div>
-      <div class="box">
-        <h3>Email</h3>
-        <p>shalamdigital@gmail.com</p>
-      </div>
-      <div class="box">
-        <h3>remote</h3>
-        <p>Lahore, Pakistan</p>
-      </div>
-    </div>
-
-    <div class="social-row">
-      <a href="" class="social" aria-label="Instagram">
-        <svg viewBox="0 0 24 24">
-          <rect x="3" y="3" width="18" height="18" rx="5" fill="none" stroke="currentColor" stroke-width="2"/>
-          <circle cx="12" cy="12" r="4" fill="none" stroke="currentColor" stroke-width="2"/>
-          <circle cx="17.5" cy="6.5" r="1.2" fill="currentColor"/>
-        </svg>
-      </a>
-
-      <a href="" class="social" aria-label="Facebook">
-        <svg viewBox="0 0 24 24">
-          <path d="M14 8h3V4h-3c-2.8 0-4 1.8-4 4v2H7v4h3v8h4v-8h3l1-4h-4V8.5c0-.3.2-.5.5-.5z" fill="currentColor"/>
-        </svg>
-      </a>
-
-      <a href="" class="social" aria-label="WhatsApp">
-        <svg viewBox="0 0 24 24">
-          <path d="M12 3a9 9 0 0 0-7.8 13.5L3 21l4.6-1.2A9 9 0 1 0 12 3z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/>
-          <path d="M9 8c0 3.5 3.5 7 7 7l1.3-1.6-2.2-1.2-1 .8c-1.2-.5-2.3-1.6-2.8-2.8l.8-1-1.2-2.2L9 8z" fill="currentColor"/>
-        </svg>
-      </a>
-    </div>
-
-    <p class="copyright">&copy; 2026 Shalam Digital Platform. Your Shopping, Our Responsibility.</p>
-
+<section class="wrap block saver" id="saver">
+  <div class="saver-copy">
+    <h2>What does one trip to the market really cost?</h2>
+    <p class="lead">Parking, signals, a detour around a protest. Move the sliders to match your week and see what ordering from Shalam gives back.</p>
   </div>
-</footer>
-<script src="./js/script.js"></script>
-</body>
-</html>
+  <div class="glass saver-box">
+    <label>Shopping trips a month <output id="o-trips">4</output></label>
+    <input type="range" id="trips" min="1" max="15" value="4">
+    <label>Minutes on the road, each trip (there and back) <output id="o-mins">90</output></label>
+    <input type="range" id="mins" min="20" max="240" step="10" value="90">
+    <div class="saved"><span id="hrs" data-n="6">6</span><small>hours back every month</small></div>
+    <p class="muted" id="yr">That is about 72 hours a year, or 3 full days.</p>
+  </div>
+</section>
+
+<section class="wrap block">
+  <div class="block-head"><h2>Popular right now</h2><a class="more" href="/products">See everything</a></div>
+  <div class="pgrid">{% for p in featured %}{{ card(p) }}{% endfor %}</div>
+</section>
+
+<section class="wrap block" id="why">
+  <h2>From your sofa to your door</h2>
+  <ol class="steps">
+    <li class="glass"><h3>Pick</h3><p>Browse frames, rings, gadgets and more. Every item is Rs. 1,500 or less.</p></li>
+    <li class="glass"><h3>Order</h3><p>Add your name, phone and Lahore address. You pay cash when it arrives.</p></li>
+    <li class="glass"><h3>Track</h3><p>Use your order number and phone to see if it is processing, shipped or delivered.</p></li>
+  </ol>
+</section>
+{% endblock %}

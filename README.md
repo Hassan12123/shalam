@@ -12,8 +12,10 @@ Features
 
 Customer side
 
-Home page with an animated background slideshow
-Product list and product detail pages
+Glass-style home page with a time-saving calculator and category tiles
+Separate Shop page with category filters (Jewellery, Electronics, Household, Goggles, Nazar ki Ainak)
+Product detail pages
+Phone layout with a bottom tab bar
 Shopping cart (add, change quantity, remove)
 Checkout with name, phone and address
 Order tracking with order number and phone number
@@ -22,7 +24,7 @@ Works on phones (menu changes at 768px)
 Admin side (/admin)
 
 Login
-Dashboard: products, orders, pending orders, revenue
+Dashboard: revenue graph, orders by status, sales by category, top products, recent orders
 Add and delete products (with image upload)
 View orders and change order status (Pending, Processing, Shipped, Delivered, Cancelled)
 Built with
@@ -41,3 +43,8 @@ shalam/
 │   └── images/         # logo, banners, product photos
 └── templates/          # HTML pages
     └── admin/          # admin pages
+
+
+Demo data
+
+Render can wipe the database on every deploy, so the products (and one demo order from Ahmad) are defined in database.py and added again on start-up. Admin login can be changed with the ADMIN_USER and ADMIN_PASS environment variables.

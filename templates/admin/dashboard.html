@@ -1,51 +1,45 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<base href="/">
-<title>Dashboard | Shalam Digital</title>
-<link rel="stylesheet" href="./css/style.css">
-</head>
-<body>
-<header class="nav solid">
-  <div class="container nav-box">
-    <a href="./" class="logo"><img src="./images/logo.png" alt="Shalam Digital Platform"></a>
-    <button class="menu-btn" id="menuBtn">&#9776;</button>
-    <nav class="menu" id="menu">
-      <a href="./">Home</a>
-      <a href="./#products">Products</a>
-      <a href="./#about">About</a>
-      <a href="./#contact">Contact</a>
-      <a href="./track">Track Order</a>
-      <a href="./cart" class="cart-btn">Cart</a>
-    </nav>
-  </div>
-</header>
+{% extends "admin/base.html" %}
+{% block title %}Dashboard{% endblock %}
+{% block content %}
+<header class="top"><div><h1>Dashboard</h1><p class="muted">How the store is doing, in the last 14 days and overall.</p></div><a class="btn small" href="/admin/products/add">Add product</a></header>
 
-<section class="section">
-  <div class="container">
-    <h2>Dashboard</h2>
-    <div class="admin-links">
-  <a class="btn small" href="./admin/dashboard">Dashboard</a>
-  <a class="btn small" href="./admin/products">Products</a>
-  <a class="btn small" href="./admin/products/add">Add Product</a>
-  <a class="btn small" href="./admin/orders">Orders</a>
-  <a class="btn small dark" href="./admin/logout">Logout</a>
-</div>
-
-    <div class="stats">
-      <div><b>{{ n_products }}</b>Products</div>
-      <div><b>{{ n_orders }}</b>Orders</div>
-      <div><b>{{ n_pending }}</b>Pending</div>
-      <div><b>Rs. {{ revenue|int }}</b>Revenue</div>
-    </div>
-  </div>
+<section class="kpis">
+  <div class="glass kpi hot"><small>Revenue</small><strong><span class="count" data-n="{{ revenue|int }}">0</span><em>Rs.</em></strong></div>
+  <div class="glass kpi"><small>Orders</small><strong class="count" data-n="{{ n_orders }}">0</strong></div>
+  <div class="glass kpi"><small>Waiting to process</small><strong class="count" data-n="{{ n_pending }}">0</strong></div>
+  <div class="glass kpi"><small>Average order</small><strong><span class="count" data-n="{{ avg_order }}">0</span><em>Rs.</em></strong></div>
+  <div class="glass kpi"><small>Products</small><strong class="count" data-n="{{ n_products }}">0</strong></div>
+  <div class="glass kpi {{ 'warn' if low_stock }}"><small>Low stock (5 or less)</small><strong class="count" data-n="{{ low_stock }}">0</strong></div>
 </section>
 
-<footer class="footer">
-  <div class="container"><p>&copy; 2026 Shalam Digital Platform. Your Shopping, Our Responsibility.</p></div>
-</footer>
-<script src="./js/script.js"></script>
-</body>
-</html>
+<section class="grid2">
+  <div class="glass panel wide">
+    <div class="ph"><h3>Revenue, last 14 days</h3><div class="seg" id="metric"><button class="on" data-m="revenue">Rs.</button><button data-m="orders">Orders</button></div></div>
+    <div class="chart" id="line"></div>
+  </div>
+  <div class="glass panel">
+    <h3>Orders by status</h3>
+    <div class="donut-wrap"><div id="donut"></div><ul class="legend" id="legend"></ul></div>
+  </div>
+  <div class="glass panel">
+    <h3>Sales by category</h3>
+    <div id="cats" class="bars"></div>
+    {% if not by_cat %}<p class="muted">Sales by category show up after the first order.</p>{% endif %}
+  </div>
+  <div class="glass panel">
+    <h3>Top products</h3>
+    {% for t in top %}<p class="row"><span>{{ t.name }} <small class="muted">&times; {{ t.q }}</small></span><strong>Rs. {{ t.v|int }}</strong></p>
+    {% else %}<p class="muted">No sales yet.</p>{% endfor %}
+  </div>
+  <div class="glass panel wide">
+    <div class="ph"><h3>Recent orders</h3><a class="more" href="/admin/orders">All orders</a></div>
+    <div class="tw"><table>
+      <thead><tr><th>#</th><th>Customer</th><th>Phone</th><th>Total</th><th>Status</th></tr></thead>
+      {% for o in recent %}<tr class="click" onclick="location='/admin/orders/{{ o.id }}'"><td>{{ o.id }}</td><td>{{ o.name }}</td><td>{{ o.phone }}</td><td>Rs. {{ o.total|int }}</td><td><span class="badge s-{{ o.status }}">{{ o.status }}</span></td></tr>
+      {% else %}<tr><td colspan="5" class="muted">No orders yet.</td></tr>{% endfor %}
+    </table></div>
+  </div>
+</section>
+<script id="data" type="application/json">{{ {'chart': chart, 'status': status, 'cats': by_cat}|tojson }}</script>
+{% endblock %}
+{% block scripts %}<script src="/js/charts.js"></script>{% endblock %}

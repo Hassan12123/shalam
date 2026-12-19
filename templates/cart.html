@@ -1,63 +1,32 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<base href="/">
-<title>Cart | Shalam Digital</title>
-<link rel="stylesheet" href="./css/style.css">
-</head>
-<body>
-<header class="nav solid">
-  <div class="container nav-box">
-    <a href="./" class="logo"><img src="./images/logo.png" alt="Shalam Digital Platform"></a>
-    <button class="menu-btn" id="menuBtn">&#9776;</button>
-    <nav class="menu" id="menu">
-      <a href="./">Home</a>
-      <a href="./#products">Products</a>
-      <a href="./#about">About</a>
-      <a href="./#contact">Contact</a>
-      <a href="./track">Track Order</a>
-      <a href="./cart" class="cart-btn">Cart</a>
-    </nav>
-  </div>
-</header>
-
-<section class="section">
-  <div class="container">
-    <h2>Your Cart</h2>
-    {% if items %}
-    <div class="table-wrap">
-      <table>
-        <tr><th>Product</th><th>Price</th><th>Qty</th><th>Subtotal</th><th></th></tr>
-        {% for i in items %}
-        <tr>
-          <td>{{ i.name }}</td>
-          <td>Rs. {{ i.price|int }}</td>
-          <td>
-            <form method="post" action="./cart/update/{{ i.id }}" class="inline">
-              <input type="number" name="qty" value="{{ i.qty }}" min="1">
-              <button class="btn small dark">Update</button>
-            </form>
-          </td>
-          <td>Rs. {{ i.sub|int }}</td>
-          <td><a class="btn small" href="./cart/remove/{{ i.id }}">Remove</a></td>
-        </tr>
-        {% endfor %}
-      </table>
+{% extends "base.html" %}
+{% block title %}Your cart | Shalam Digital{% endblock %}
+{% block content %}
+<section class="wrap page-head"><h1>Your cart</h1></section>
+<section class="wrap">
+{% if items %}
+  <div class="two">
+    <div class="glass lines">
+      {% for i in items %}
+      <div class="line">
+        <div><h3>{{ i.name }}</h3><p class="muted">Rs. {{ i.price|int }} each</p></div>
+        <form method="post" action="/cart/update/{{ i.id }}" class="qty-form">
+          <input type="number" name="qty" value="{{ i.qty }}" min="1" aria-label="Quantity of {{ i.name }}">
+          <button class="btn small ghost">Update</button>
+        </form>
+        <strong>Rs. {{ i.sub|int }}</strong>
+        <a class="rm" href="/cart/remove/{{ i.id }}">Remove</a>
+      </div>
+      {% endfor %}
     </div>
-    <p class="total">Total: Rs. {{ total|int }}</p>
-    <a href="./checkout" class="btn">Checkout</a>
-    {% else %}
-    <p>Your cart is empty.</p>
-    <a href="./#products" class="btn">Start Shopping</a>
-    {% endif %}
+    <aside class="glass summary">
+      <h3>Summary</h3>
+      <p class="row"><span>Delivery</span><span>Cash on delivery</span></p>
+      <p class="row total"><span>Total</span><strong>Rs. {{ total|int }}</strong></p>
+      <a href="/checkout" class="btn full">Go to checkout</a>
+    </aside>
   </div>
+{% else %}
+  <div class="glass empty-box"><h3>Your cart is empty</h3><p class="muted">Add something and it will wait for you here.</p><a href="/products" class="btn">Browse products</a></div>
+{% endif %}
 </section>
-
-<footer class="footer">
-  <div class="container"><p>&copy; 2026 Shalam Digital Platform. Your Shopping, Our Responsibility.</p></div>
-</footer>
-<script src="./js/script.js"></script>
-</body>
-</html>
+{% endblock %}

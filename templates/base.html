@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#070a1f">
+<title>{% block title %}Shalam Digital: shop from home, skip the Lahore traffic{% endblock %}</title>
+<meta name="description" content="Glasses, jewellery, electronics and home essentials delivered across Lahore. Order from your phone and save the hours you'd lose in traffic.">
+<link rel="icon" type="image/png" href="/images/shalam-favicon (1).png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Figtree:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/css/style.css">
+</head>
+<body class="{% block bodyclass %}{% endblock %}">
+<div class="aurora" aria-hidden="true"><i></i><i></i><i></i></div>
+
+<header class="nav">
+  <a href="/" class="logo"><img src="/images/logo.png" alt="Shalam Digital Platform"></a>
+  <nav class="menu">
+    <a href="/" {% if request.path == '/' %}class="on"{% endif %}>Home</a>
+    <a href="/products" {% if request.path.startswith('/product') %}class="on"{% endif %}>Shop</a>
+    <a href="/#why">Why Shalam</a>
+    <a href="/track" {% if request.path == '/track' %}class="on"{% endif %}>Track order</a>
+    <a href="/#contact">Contact</a>
+  </nav>
+  <a href="/cart" class="cart-pill" aria-label="Cart, {{ cart_count }} items">
+    <svg viewBox="0 0 24 24"><path d="M5 8h14l-1.2 11H6.2L5 8z"/><path d="M9 8V6.5a3 3 0 0 1 6 0V8"/></svg>
+    <span>Cart</span>{% if cart_count %}<b>{{ cart_count }}</b>{% endif %}
+  </a>
+</header>
+
+<main>{% block content %}{% endblock %}</main>
+
+<footer class="footer" id="contact">
+  <div class="wrap foot-grid">
+    <div>
+      <img class="foot-logo" src="/images/logo.png" alt="Shalam Digital Platform">
+      <p class="muted">Your shopping, our responsibility. Built in Lahore to give you your time back.</p>
+    </div>
+    <div>
+      <h4>Shop</h4>
+      {% for slug, label in categories %}<a href="/products?cat={{ slug }}">{{ label }}</a>{% endfor %}
+    </div>
+    <div>
+      <h4>Talk to us</h4>
+      <a href="tel:03214577075">0321-4577075</a>
+      <a href="https://wa.me/923214577075">WhatsApp us</a>
+      <a href="mailto:shalamdigital@gmail.com">shalamdigital@gmail.com</a>
+      <span class="muted">Delivering across Lahore</span>
+    </div>
+  </div>
+  <p class="copy">&copy; 2026 Shalam Digital Platform</p>
+</footer>
+
+<nav class="tabbar" aria-label="Main">
+  <a href="/" {% if request.path == '/' %}class="on"{% endif %}><svg viewBox="0 0 24 24"><path d="M4 11l8-7 8 7v9h-5v-6H9v6H4z"/></svg>Home</a>
+  <a href="/products" {% if request.path.startswith('/product') %}class="on"{% endif %}><svg viewBox="0 0 24 24"><rect x="4" y="4" width="7" height="7" rx="2"/><rect x="13" y="4" width="7" height="7" rx="2"/><rect x="4" y="13" width="7" height="7" rx="2"/><rect x="13" y="13" width="7" height="7" rx="2"/></svg>Shop</a>
+  <a href="/cart" {% if request.path in ['/cart','/checkout'] %}class="on"{% endif %}><svg viewBox="0 0 24 24"><path d="M5 8h14l-1.2 11H6.2L5 8z"/><path d="M9 8V6.5a3 3 0 0 1 6 0V8"/></svg>Cart{% if cart_count %}<b>{{ cart_count }}</b>{% endif %}</a>
+  <a href="/track" {% if request.path == '/track' %}class="on"{% endif %}><svg viewBox="0 0 24 24"><path d="M12 21s7-6.2 7-11a7 7 0 0 0-14 0c0 4.8 7 11 7 11z"/><circle cx="12" cy="10" r="2.5"/></svg>Track</a>
+</nav>
+<script src="/js/script.js"></script>
+{% block scripts %}{% endblock %}
+</body>
+</html>

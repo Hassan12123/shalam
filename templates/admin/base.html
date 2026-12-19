@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex">
+<title>{% block title %}Admin{% endblock %} | Shalam Digital</title>
+<link rel="icon" type="image/png" href="/images/shalam-favicon (1).png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Figtree:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/css/style.css">
+<link rel="stylesheet" href="/css/admin.css">
+</head>
+<body class="admin">
+<div class="aurora" aria-hidden="true"><i></i><i></i><i></i></div>
+{% if session.admin %}
+<div class="shell">
+  <aside class="side glass">
+    <a href="/admin/dashboard" class="logo"><img src="/images/logo.png" alt="Shalam"></a>
+    <nav>
+      <a href="/admin/dashboard" class="{{ 'on' if active == 'dashboard' }}"><svg viewBox="0 0 24 24"><path d="M4 13h6V4H4zM14 20h6V4h-6zM4 20h6v-3H4z"/></svg><span>Dashboard</span></a>
+      <a href="/admin/orders" class="{{ 'on' if active == 'orders' }}"><svg viewBox="0 0 24 24"><path d="M6 3h12v18l-3-2-3 2-3-2-3 2z"/><path d="M9 8h6M9 12h6"/></svg><span>Orders</span></a>
+      <a href="/admin/products" class="{{ 'on' if active == 'products' }}"><svg viewBox="0 0 24 24"><path d="M4 8l8-4 8 4v8l-8 4-8-4z"/><path d="M4 8l8 4 8-4M12 12v8"/></svg><span>Products</span></a>
+      <a href="/admin/products/add" class="{{ 'on' if active == 'add' }}"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 8v8M8 12h8"/></svg><span>Add product</span></a>
+    </nav>
+    <div class="side-foot"><a href="/" target="_blank">View store</a><a href="/admin/logout">Log out</a></div>
+  </aside>
+  <main class="content">{% block content %}{% endblock %}</main>
+</div>
+{% else %}{% block public %}{% endblock %}{% endif %}
+<script src="/js/admin.js"></script>
+{% block scripts %}{% endblock %}
+</body>
+</html>
