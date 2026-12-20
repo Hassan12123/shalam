@@ -1,1 +1,86 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400"><defs></defs><ellipse cx="200" cy="338" rx="120" ry="10" fill="#1b1340" opacity=".13"/><ellipse cx="200" cy="322" rx="78" ry="14" fill="#2a2450"/><path d="M200 318 L168 190 L252 112" stroke="#3a3270" stroke-width="12" fill="none" stroke-linecap="round" stroke-linejoin="round"/><circle cx="168" cy="190" r="9" fill="#ffa91f"/><circle cx="252" cy="112" r="9" fill="#ffa91f"/><path d="M226 92 L310 64 L336 128 L262 150Z" fill="#2a2450"/><path d="M262 150 L336 128 L372 262 L270 262Z" fill="#ffd27a" opacity=".35"/><path d="M262 150 L336 128" stroke="#ffd27a" stroke-width="6"/></svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 450" width="400" height="450">
+  <defs>
+    
+    <linearGradient id="woodTop" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#f3cf88" />
+      <stop offset="50%" stop-color="#e3b664" />
+      <stop offset="100%" stop-color="#cf9b45" />
+    </linearGradient>
+    <linearGradient id="woodSide" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#b88435" />
+      <stop offset="50%" stop-color="#d8a856" />
+      <stop offset="100%" stop-color="#9e6d24" />
+    </linearGradient>
+
+    
+    <linearGradient id="shadeBody" x1="20%" y1="10%" x2="80%" y2="90%">
+      <stop offset="0%" stop-color="#ffffff" />
+      <stop offset="55%" stop-color="#f4f2f7" />
+      <stop offset="100%" stop-color="#d8d3df" />
+    </linearGradient>
+    <linearGradient id="shadeInner" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#c4becb" />
+      <stop offset="100%" stop-color="#eae6f0" />
+    </linearGradient>
+    <linearGradient id="neckGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#e2dfe7" />
+      <stop offset="40%" stop-color="#ffffff" />
+      <stop offset="100%" stop-color="#cdc8d4" />
+    </linearGradient>
+  </defs>
+
+  
+  <ellipse cx="180" cy="406" rx="64" ry="20" fill="#000000" opacity="0.14" />
+
+  
+  <path d="M 122 372 Q 70 368 25 377" fill="none" stroke="#f5f5f7" stroke-width="4.5" stroke-linecap="round" />
+  <path d="M 122 373.5 Q 70 369.5 25 378.5" fill="none" stroke="#d0ccd6" stroke-width="1.5" stroke-linecap="round" />
+  <g transform="translate(4, 370) rotate(-10)">
+    <rect x="0" y="0" width="24" height="12" rx="3" fill="#ffffff" stroke="#d4d0da" stroke-width="1" />
+    <rect x="7" y="3.5" width="10" height="5" rx="1.5" fill="#e6e3ec" />
+  </g>
+
+  
+  <path d="M 120 375 L 120 390 A 60 22 0 0 0 240 390 L 240 375 Z" fill="url(#woodSide)" />
+  <ellipse cx="180" cy="375" rx="60" ry="22" fill="url(#woodTop)" stroke="#c79543" stroke-width="1" />
+  
+  <path d="M 180 353 A 60 22 0 0 1 232 366 L 180 375 Z" fill="#c9933e" opacity="0.22" />
+
+  
+  <ellipse cx="152" cy="373" rx="7" ry="3" fill="#d4cfd9" />
+
+  
+  <path d="M 148 373 L 148 275 L 156 275 L 156 373 Z" fill="url(#neckGrad)" />
+
+  
+  <path d="M 152 276 C 148 215, 165 165, 200 118" fill="none" stroke="#d2cdd8" stroke-width="10.5" stroke-linecap="round" />
+  <path d="M 152 276 C 148 215, 165 165, 200 118" fill="none" stroke="#ffffff" stroke-width="7.5" stroke-linecap="round" />
+
+  
+  <g transform="translate(215, 95) rotate(32)">
+    
+    <rect x="-12" y="18" width="14" height="24" rx="4" fill="#ece9f2" stroke="#d5d0dc" stroke-width="1" />
+
+    
+    <path d="M -32 -42 L -20 -42 L -20 14 L -32 14 C -36 14 -38 8 -38 -14 C -38 -36 -36 -42 -32 -42 Z" fill="url(#woodSide)" />
+    <line x1="-30" y1="-40" x2="-30" y2="12" stroke="#9e6d24" stroke-width="1" opacity="0.4" />
+    <line x1="-25" y1="-41" x2="-25" y2="13" stroke="#9e6d24" stroke-width="1" opacity="0.4" />
+
+    
+    <rect x="-20" y="-44" width="62" height="60" rx="4" fill="url(#shadeBody)" stroke="#dcd7e3" stroke-width="1" />
+
+    
+    <rect x="-8" y="-31" width="36" height="4.5" rx="2.2" fill="#8b8692" />
+    <rect x="-8" y="-21" width="36" height="4.5" rx="2.2" fill="#8b8692" />
+
+    
+    <path d="M 42 -42 C 62 -44, 85 -66, 118 -68 L 118 40 C 85 38, 62 16, 42 14 Z" fill="url(#shadeBody)" stroke="#dcd7e3" stroke-width="1" />
+
+    
+    <path d="M 52 -32 C 70 -36, 90 -52, 110 -54" fill="none" stroke="#ffffff" stroke-width="4" stroke-linecap="round" opacity="0.85" />
+
+    
+    <ellipse cx="118" cy="-14" rx="14" ry="54" fill="url(#shadeInner)" stroke="#e2dde8" stroke-width="2" />
+    <ellipse cx="116" cy="-14" rx="11" ry="50" fill="#f7f5fa" opacity="0.7" />
+  </g>
+</svg>
